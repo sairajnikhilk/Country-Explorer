@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Country Explorer</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo">🌍 Country Explorer</div>
+      <button class="dark-toggle" id="darkToggle" title="Toggle Dark Mode">🌙</button>
+    </div>
+  </header>
+
+  <!-- CONTROLS -->
+  <section class="controls">
+    <div class="controls-inner">
+      <input type="text" id="searchInput" class="search-input" placeholder="🔍 Search country..." />
+      <select id="regionFilter" class="region-select">
+        <option value="all">🌐 All Regions</option>
+        <option value="Africa">Africa</option>
+        <option value="Americas">Americas</option>
+        <option value="Asia">Asia</option>
+        <option value="Europe">Europe</option>
+        <option value="Oceania">Oceania</option>
+      </select>
+      <select id="sortSelect" class="region-select">
+        <option value="default">Sort: Default</option>
+        <option value="nameAZ">Name: A → Z</option>
+        <option value="nameZA">Name: Z → A</option>
+        <option value="popHigh">Population: High → Low</option>
+        <option value="popLow">Population: Low → High</option>
+      </select>
+      <button class="fav-btn" id="favFilter">⭐ Favourites</button>
+    </div>
+    <div class="count-bar" id="countBar">Showing 0 countries</div>
+  </section>
+
+  <!-- STATES -->
+  <div class="state-box" id="loadingState">
+    <div class="spinner"></div>
+    <p>Fetching countries...</p>
+  </div>
+  <div class="state-box hidden" id="errorState">
+    <p class="error-msg">❌ Failed to load countries. Please try again.</p>
+    <button onclick="loadCountries()" class="retry-btn">Retry</button>
+  </div>
+
+  <!-- GRID -->
+  <main class="grid" id="countryGrid"></main>
+
+  <!-- DETAIL MODAL -->
+  <div class="modal-overlay hidden" id="modalOverlay">
+    <div class="modal" id="modal">
+      <button class="back-btn" id="backBtn">← Back</button>
+      <div class="modal-content" id="modalContent"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
